@@ -1,0 +1,35 @@
+{
+    "name": "@dukit/form-zod",
+    "version": "0.1.0",
+    "author": "Vladyslav Dudkin",
+    "description": "Zod adapter for @dukit/form-core",
+    "license": "MIT",
+    "type": "module",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "require": "./dist/index.cjs"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "tsup",
+        "typecheck": "tsc --noEmit"
+    },
+    "peerDependencies": {
+        "@dukit/form-core": "*",
+        "zod": ">=3.0.0"
+    },
+    "devDependencies": {
+        "@dukit/form-core": "*",
+        "tsup": "^8.0.0",
+        "typescript": "^5.5.0",
+        "zod": "^3.0.0"
+    }
+}
