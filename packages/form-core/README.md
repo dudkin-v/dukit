@@ -57,8 +57,8 @@ Returns a `FormStore<T>`.
 ```ts
 store.getValues() // all values
 store.getValue('address.city') // value at dot-path
-store.setValue('address.city', 'Kyiv')
-store.setValues({ address: { city: 'Kyiv' } })  // deep merge
+store.setValue('address.city', 'Kharkiv')
+store.setValues({ address: { city: 'Kharkiv' } })  // deep merge
 ```
 
 Paths use dot notation: `'address.city'`, `'items.0.label'`.

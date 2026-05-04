@@ -11,7 +11,7 @@ type User = {
 const initialValues: User = {
     name: 'Alice',
     age: 30,
-    address: { city: 'Kyiv', zip: '01001' },
+    address: { city: 'Kharkiv', zip: '01001' },
 };
 
 function makeStore(overrides?: Partial<Parameters<typeof createFormStore<User>>[0]>) {
@@ -31,7 +31,7 @@ describe('getters', () => {
     it('getValue returns value at path', () => {
         const store = makeStore();
         expect(store.getValue('name')).toBe('Alice');
-        expect(store.getValue('address.city')).toBe('Kyiv');
+        expect(store.getValue('address.city')).toBe('Kharkiv');
     });
 
     it('getErrors returns empty object initially', () => {
