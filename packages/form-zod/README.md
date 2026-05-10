@@ -5,7 +5,7 @@ Zod adapter for `@dukit/form-core` and `@dukit/form-react`.
 ## Installation
 
 ```bash
-npm install @dukit/form-zod zod
+npm install @dukit/form-zod @dukit/form-core zod
 ```
 
 ## Quick start

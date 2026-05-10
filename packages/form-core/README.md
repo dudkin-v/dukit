@@ -96,6 +96,9 @@ When `validateOn` includes `'blur'`, calling `touch()` triggers validation autom
 
 ```ts
 const { isDirty, isSubmitting, isValidating, submitCount } = store.getMeta();
+
+store.getSnapshot() // returns full FormState<T> (values + errors + touched + meta)
+store.isChanged()   // true if current values differ from initialValues (deep comparison)
 ```
 
 | Field | Description |
@@ -123,7 +126,15 @@ const isValid = await store.validate() // runs validate(), updates errors
 
 const result = await store.submit()
 // validates first; calls onSubmit only if valid
-// concurrent calls are ignored while isSubmitting is true
+// if already submitting, returns { success: false, reason: 'submit_error', error: Error }
+```
+
+`SubmitResult`:
+
+```ts
+type SubmitResult =
+  | { success: true }
+  | { success: false; reason: 'validation' | 'submit_error'; error?: unknown }
 ```
 
 ---
@@ -132,7 +143,7 @@ const result = await store.submit()
 
 ```ts
 store.reset() // reset to initialValues, clear errors & touched
-store.reset(newValues) // reset to provided values
+store.reset({ initialValues: newValues, onSubmit }) // reset with new options
 ```
 
 ---
@@ -196,5 +207,24 @@ import type {
   PathValue,
   DeepPartial,
   MaybePromise,
+  CreateFormStoreOptions,
+  Listener,
 } from '@dukit/form-core';
 ```
+
+---
+
+## Utilities
+
+Internal helpers exported for advanced use cases:
+
+```ts
+import { deepGet, deepSet, deepMerge, deepEqual } from '@dukit/form-core';
+```
+
+| Function | Signature | Description |
+|---|---|---|
+| `deepGet` | `(obj, path) => unknown` | Read value at dot-path |
+| `deepSet` | `(obj, path, value) => obj` | Immutably write value at dot-path |
+| `deepMerge` | `(target, source) => obj` | Deep merge source into target |
+| `deepEqual` | `(a, b) => boolean` | Deep equality check |

@@ -8,6 +8,8 @@ React adapter for @dukit/form-core
 npm install @dukit/form-react @dukit/form-core
 ```
 
+Requires React >= 18.
+
 ## Quick start
 
 ```tsx
@@ -89,10 +91,11 @@ const form = useForm({
 | `onSubmit` | `(values: T) => MaybePromise<void>` | — | Called when the form is valid and submitted |
 | `validate` | `(values: T) => MaybePromise<FormErrors<T>>` | — | Optional validation function |
 | `validateOn` | `ValidateOn \| ValidateOn[]` | `'submit'` | When to trigger validation |
+| `enableReinitialize` | `boolean` | `false` | When `true`, the form resets to new `initialValues` if they change between renders |
 
-Returns `FormStore<T> & { handleSubmit: (e?: FormEvent) => void }`.
+Returns `FormStore<T> & { onSubmit: (e?: FormEvent) => void }`.
 
-`handleSubmit` calls `e.preventDefault()` and runs `form.submit()`. Pass it directly to `<form onSubmit>`.
+`onSubmit` calls `e.preventDefault()` and runs `form.submit()`. Pass it directly to `<form onSubmit>`.
 
 ---
 
@@ -288,3 +291,15 @@ const city = useField(form, 'address.city');
 ```
 
 Paths use dot notation: `'address.city'`, `'items.0.label'`.
+
+---
+
+## Types
+
+```ts
+import type {
+  UseFormOptions,
+  UseFormReturn,
+  UseFieldReturn,
+} from '@dukit/form-react';
+```
