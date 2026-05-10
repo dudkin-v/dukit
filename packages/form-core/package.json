@@ -1,6 +1,6 @@
 {
     "name": "@dukit/form-core",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "author": "Vladyslav Dudkin",
     "description": "Framework-agnostic form store with field-level subscriptions",
     "license": "MIT",

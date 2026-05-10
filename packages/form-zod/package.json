@@ -1,6 +1,6 @@
 {
     "name": "@dukit/form-zod",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "author": "Vladyslav Dudkin",
     "description": "Zod adapter for @dukit/form-core",
     "license": "MIT",

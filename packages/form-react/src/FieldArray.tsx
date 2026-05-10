@@ -40,6 +40,7 @@ export function FieldArray<T extends object, P extends Path<T>>({
     const items = useSyncExternalStore(
         useCallback((listener) => form.subscribeToField(name, listener), [form, name]),
         () => (form.getValue(name) as E[] | undefined) ?? (EMPTY_ARRAY as E[]),
+        () => (form.getValue(name) as E[] | undefined) ?? (EMPTY_ARRAY as E[]),
     ) as E[];
 
     const append = useCallback(

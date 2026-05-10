@@ -8,5 +8,6 @@ export function useFormMeta<T extends object>(form: UseFormReturn<T>): FormMeta 
     return useSyncExternalStore(
         (listener) => form.subscribe(listener),
         () => form.getMeta(),
+        () => form.getMeta(),
     );
 }

@@ -11,5 +11,6 @@ export function useFormSelector<T extends object, R>(
     return useSyncExternalStore(
         (listener) => form.subscribe(listener),
         () => selector(form.getSnapshot()),
+        () => selector(form.getSnapshot()),
     );
 }

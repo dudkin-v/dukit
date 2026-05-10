@@ -23,9 +23,9 @@ export function useField<T extends object, P extends Path<T>>(
         [form, path],
     );
 
-    const value = useSyncExternalStore(subscribe, () => form.getValue(path));
-    const error = useSyncExternalStore(subscribe, () => form.getError(path));
-    const touched = useSyncExternalStore(subscribe, () => form.isTouched(path));
+    const value = useSyncExternalStore(subscribe, () => form.getValue(path), () => form.getValue(path));
+    const error = useSyncExternalStore(subscribe, () => form.getError(path), () => form.getError(path));
+    const touched = useSyncExternalStore(subscribe, () => form.isTouched(path), () => form.isTouched(path));
 
     const onChange = useCallback(
         (val: PathValue<T, P>) => {
