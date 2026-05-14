@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useMemo } from 'react';
 import type { FormEvent } from 'react';
-import { createFormStore } from '@dukit/form-core';
+import { createFormStore, deepEqual } from '@dukit/form-core';
 import type { CreateFormStoreOptions, FormStore } from '@dukit/form-core';
 
 export interface UseFormOptions<T extends object> extends CreateFormStoreOptions<T> {
@@ -10,17 +10,54 @@ export interface UseFormOptions<T extends object> extends CreateFormStoreOptions
 }
 
 export interface UseFormReturn<T extends object> extends FormStore<T> {
-    onSubmit: (e?: FormEvent) => void;
+    onSubmit: (event?: FormEvent) => void;
 }
 
 export function useForm<T extends object>(options: UseFormOptions<T>): UseFormReturn<T> {
-    const { enableReinitialize = false, ...storeOptions } = options;
+    const {
+        initialValues,
+        enableReinitialize = false,
+        validateOn,
+        validate,
+        onSubmit,
+    } = options;
 
     const isMountedRef = useRef(false);
     const storeRef = useRef<UseFormReturn<T> | null>(null);
 
+    const onSubmitRef = useRef(onSubmit);
+    onSubmitRef.current = onSubmit;
+
+    const _onSubmit: CreateFormStoreOptions<T>['onSubmit'] = useCallback((values) => {
+        return onSubmitRef.current(values);
+    }, []);
+
+    const validateRef = useRef(validate);
+    validateRef.current = validate;
+    const hasValidate = !!validate;
+
+    const _validate: CreateFormStoreOptions<T>['validate'] = useMemo(() => {
+        if (!hasValidate) {
+            return undefined;
+        }
+
+        return (values) => validateRef.current!(values);
+    }, [hasValidate]);
+
+    const prevStoreOptionsRef = useRef<CreateFormStoreOptions<T>>({
+        initialValues,
+        validateOn,
+        validate: _validate,
+        onSubmit: _onSubmit,
+    });
+
     if (!storeRef.current) {
-        const store = createFormStore<T>(storeOptions);
+        const store = createFormStore<T>({
+            initialValues,
+            validateOn,
+            validate: _validate,
+            onSubmit: _onSubmit,
+        });
 
         storeRef.current = Object.assign(store, {
             onSubmit(e?: FormEvent) {
@@ -44,8 +81,20 @@ export function useForm<T extends object>(options: UseFormOptions<T>): UseFormRe
             return;
         }
 
+        const storeOptions = {
+            initialValues,
+            validateOn,
+            validate: _validate,
+            onSubmit: _onSubmit,
+        };
+
+        if (deepEqual(prevStoreOptionsRef.current, storeOptions)) {
+            return;
+        }
+
+        prevStoreOptionsRef.current = storeOptions;
         storeRef.current.reset(storeOptions);
-    }, [enableReinitialize, storeOptions]);
+    }, [enableReinitialize, initialValues, validateOn, _validate, _onSubmit]);
 
     return storeRef.current!;
 }

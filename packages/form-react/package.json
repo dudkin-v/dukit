@@ -1,6 +1,6 @@
 {
     "name": "@dukit/form-react",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "author": "Vladyslav Dudkin",
     "description": "React adapter for @dukit/form-core",
     "license": "MIT",
