@@ -46,17 +46,17 @@ export function useForm<T extends object>(options: UseFormOptions<T>): UseFormRe
 
     const prevStoreOptionsRef = useRef<CreateFormStoreOptions<T>>({
         initialValues,
-        validateOn,
-        validate: _validate,
         onSubmit: _onSubmit,
+        ...(validateOn && { validateOn }),
+        ...(_validate && { validate: _validate }),
     });
 
     if (!storeRef.current) {
         const store = createFormStore<T>({
             initialValues,
-            validateOn,
-            validate: _validate,
             onSubmit: _onSubmit,
+            ...(validateOn && { validateOn }),
+            ...(_validate && { validate: _validate }),
         });
 
         storeRef.current = Object.assign(store, {
@@ -81,11 +81,11 @@ export function useForm<T extends object>(options: UseFormOptions<T>): UseFormRe
             return;
         }
 
-        const storeOptions = {
+        const storeOptions: CreateFormStoreOptions<T> = {
             initialValues,
-            validateOn,
-            validate: _validate,
             onSubmit: _onSubmit,
+            ...(validateOn && { validateOn }),
+            ...(_validate && { validate: _validate }),
         };
 
         if (deepEqual(prevStoreOptionsRef.current, storeOptions)) {
